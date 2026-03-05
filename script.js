@@ -246,6 +246,105 @@ document.addEventListener('DOMContentLoaded', function () {
   })();
 
   /* ============================================================
+     THANK YOU MODAL MOBILE MENU
+     ============================================================ */
+  (function () {
+    const menuToggle = document.getElementById('thankyouMobileMenuToggle');
+    const mobileMenu = document.getElementById('thankyouMobileMenu');
+    
+    if (menuToggle && mobileMenu) {
+      menuToggle.addEventListener('click', function () {
+        mobileMenu.classList.toggle('open');
+        menuToggle.classList.toggle('active');
+      });
+      
+      // Close menu when clicking on a link
+      const menuLinks = mobileMenu.querySelectorAll('.mobile-menu-link');
+      menuLinks.forEach(function (link) {
+        link.addEventListener('click', function () {
+          mobileMenu.classList.remove('open');
+          menuToggle.classList.remove('active');
+        });
+      });
+      
+      // Close menu when clicking outside
+      document.addEventListener('click', function (e) {
+        if (!menuToggle.contains(e.target) && !mobileMenu.contains(e.target)) {
+          mobileMenu.classList.remove('open');
+          menuToggle.classList.remove('active');
+        }
+      });
+    }
+  })();
+
+  /* ============================================================
+     CONVERSION TRACKING - WhatsApp Click (All WhatsApp buttons grouped)
+     ============================================================ */
+  (function () {
+    // Track all WhatsApp button clicks as one conversion event
+    document.querySelectorAll('a[href*="wa.me"], .btn-whatsapp').forEach(function (btn) {
+      btn.addEventListener('click', function (e) {
+        // Track button location for reporting
+        const buttonLocation = btn.closest('header') ? 'header' : 
+                               (btn.classList.contains('fab') ? 'floating' : 'other');
+        
+        if (window.dataLayer) {
+          // Unified WhatsApp conversion event
+          window.dataLayer.push({
+            'event': 'whatsapp_conversion',
+            'event_category': 'Conversion',
+            'event_label': 'WhatsApp Click',
+            'conversion_type': 'whatsapp',
+            'button_location': buttonLocation,
+            'conversion_value': 1
+          });
+          
+          // Google Ads conversion event
+          window.dataLayer.push({
+            'event': 'conversion',
+            'send_to': 'AW-CONVERSION_ID/WHATSAPP_CONVERSION_LABEL', // Replace with your WhatsApp conversion ID
+            'value': 1.0,
+            'currency': 'INR'
+          });
+        }
+      });
+    });
+  })();
+
+  /* ============================================================
+     CONVERSION TRACKING - Call Click (All call buttons grouped)
+     ============================================================ */
+  (function () {
+    // Track all call button clicks as one conversion event
+    document.querySelectorAll('a[href^="tel:"]').forEach(function (btn) {
+      btn.addEventListener('click', function (e) {
+        // Track button location for reporting
+        const buttonLocation = btn.classList.contains('fab') ? 'floating' : 'other';
+        
+        if (window.dataLayer) {
+          // Unified call conversion event
+          window.dataLayer.push({
+            'event': 'call_conversion',
+            'event_category': 'Conversion',
+            'event_label': 'Phone Call Click',
+            'conversion_type': 'call',
+            'button_location': buttonLocation,
+            'conversion_value': 1
+          });
+          
+          // Google Ads conversion event
+          window.dataLayer.push({
+            'event': 'conversion',
+            'send_to': 'AW-CONVERSION_ID/CALL_CONVERSION_LABEL', // Replace with your call conversion ID
+            'value': 1.0,
+            'currency': 'INR'
+          });
+        }
+      });
+    });
+  })();
+
+  /* ============================================================
      NAVBAR SCROLL SHADOW
      ============================================================ */
   (function () {
@@ -284,10 +383,33 @@ document.addEventListener('DOMContentLoaded', function () {
     const modal = document.getElementById('thankyouModal');
     const closeBtn = document.getElementById('thankyouBtn');
 
-    function showThankYou() {
+    function showThankYou(formData) {
       if (modal) {
         modal.classList.add('show');
         document.body.style.overflow = 'hidden';
+        
+        // Track conversion ONLY when thank you page is actually shown
+        if (window.dataLayer) {
+          // Form submission conversion event
+          window.dataLayer.push({
+            'event': 'form_conversion',
+            'event_category': 'Conversion',
+            'event_label': 'Form Submission',
+            'conversion_type': 'form_submission',
+            'form_name': formData ? formData.form_name : 'unknown',
+            'form_location': formData ? formData.form_location : 'unknown',
+            'course_selected': formData ? formData.course_selected : 'none',
+            'conversion_value': 1
+          });
+          
+          // Google Ads conversion event
+          window.dataLayer.push({
+            'event': 'conversion',
+            'send_to': 'AW-CONVERSION_ID/FORM_CONVERSION_LABEL', // Replace with your form conversion ID
+            'value': 1.0,
+            'currency': 'INR'
+          });
+        }
       }
     }
 
@@ -344,6 +466,13 @@ document.addEventListener('DOMContentLoaded', function () {
         }
 
         if (allFilled) {
+          // Prepare form data for tracking (will be sent when thank you page is shown)
+          const formData = {
+            form_name: section ? (section.id || 'form') : 'unknown',
+            form_location: section ? (section.closest('section')?.id || 'hero') : 'unknown',
+            course_selected: select ? select.value : 'none'
+          };
+
           // Clear form inputs
           inputs.forEach(function (inp) {
             inp.value = '';
@@ -354,131 +483,12 @@ document.addEventListener('DOMContentLoaded', function () {
             select.style.borderColor = '#C0272D';
           }
 
-          // Show thank you modal
-          showThankYou();
+          // Show thank you modal - conversion tracking happens inside showThankYou()
+          showThankYou(formData);
         }
       });
     });
   })();
 
-  /* ============================================================
-     FEATURES SLIDER (mobile only - shows 1 card per view)
-     ============================================================ */
-  (function() {
-    const track = document.getElementById('featuresSlider');
-    const prevBtn = document.getElementById('featurePrev');
-    const nextBtn = document.getElementById('featureNext');
-
-    if (!track || !prevBtn || !nextBtn) return;
-
-    const slides = Array.from(track.children);
-    let current = 0;
-    const GAP = 16;
-
-    function getVisible() {
-      // Only show slider on mobile (≤768px)
-      if (window.innerWidth <= 768) return 1;
-      return 4; // Desktop/tablet shows grid
-    }
-
-    function getMaxIndex() {
-      const visible = getVisible();
-      return Math.max(0, slides.length - visible);
-    }
-
-    function getSlideWidth() {
-      if (track && slides[0]) {
-        const containerWidth = track.parentElement.getBoundingClientRect().width;
-        const visible = getVisible();
-        if (containerWidth > 0 && visible === 1) {
-          // Mobile: card takes full width minus gap
-          return containerWidth;
-        }
-      }
-      return 0;
-    }
-
-    function updateCardWidths() {
-      if (track && slides.length > 0) {
-        const containerWidth = track.parentElement.getBoundingClientRect().width;
-        const visible = getVisible();
-        
-        if (containerWidth > 0 && visible === 1) {
-          // Mobile: set each card to full width
-          slides.forEach(function(card) {
-            card.style.width = containerWidth + 'px';
-            card.style.minWidth = containerWidth + 'px';
-            card.style.maxWidth = containerWidth + 'px';
-          });
-        } else {
-          // Desktop/tablet: reset to auto for grid
-          slides.forEach(function(card) {
-            card.style.width = '';
-            card.style.minWidth = '';
-            card.style.maxWidth = '';
-          });
-        }
-      }
-    }
-
-    function goTo(index) {
-      const visible = getVisible();
-      if (visible === 1) {
-        // Mobile slider mode
-        current = Math.max(0, Math.min(index, getMaxIndex()));
-        const offset = current * getSlideWidth();
-        track.style.transform = `translateX(-${offset}px)`;
-      } else {
-        // Desktop/tablet grid mode - no sliding
-        track.style.transform = 'translateX(0)';
-        current = 0;
-      }
-    }
-
-    function updateVisibility() {
-      const visible = getVisible();
-      if (visible === 1) {
-        // Show navigation on mobile
-        prevBtn.style.display = 'flex';
-        nextBtn.style.display = 'flex';
-        updateCardWidths();
-        goTo(current);
-      } else {
-        // Hide navigation on desktop/tablet
-        prevBtn.style.display = 'none';
-        nextBtn.style.display = 'none';
-        updateCardWidths();
-        goTo(0);
-      }
-    }
-
-    prevBtn.addEventListener('click', function () { 
-      if (getVisible() === 1) goTo(current - 1); 
-    });
-    nextBtn.addEventListener('click', function () { 
-      if (getVisible() === 1) goTo(current + 1); 
-    });
-
-    let resizeTimeout;
-    window.addEventListener('resize', function () {
-      clearTimeout(resizeTimeout);
-      resizeTimeout = setTimeout(function() {
-        updateVisibility();
-      }, 150);
-    });
-
-    // Initialize
-    if (document.readyState === 'loading') {
-      document.addEventListener('DOMContentLoaded', function() {
-        setTimeout(function() {
-          updateVisibility();
-        }, 100);
-      });
-    } else {
-      setTimeout(function() {
-        updateVisibility();
-      }, 100);
-    }
-  })();
 
 });
