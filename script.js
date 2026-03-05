@@ -282,8 +282,7 @@ document.addEventListener('DOMContentLoaded', function () {
      ============================================================ */
   (function () {
     const modal = document.getElementById('thankyouModal');
-    const closeBtn = document.getElementById('thankyouClose');
-    const closeBtn2 = document.getElementById('thankyouBtn');
+    const closeBtn = document.getElementById('thankyouBtn');
 
     function showThankYou() {
       if (modal) {
@@ -296,20 +295,22 @@ document.addEventListener('DOMContentLoaded', function () {
       if (modal) {
         modal.classList.remove('show');
         document.body.style.overflow = '';
+        // Scroll to top of page when closing
+        window.scrollTo({ top: 0, behavior: 'smooth' });
       }
     }
 
     if (closeBtn) {
-      closeBtn.addEventListener('click', hideThankYou);
-    }
-    if (closeBtn2) {
-      closeBtn2.addEventListener('click', hideThankYou);
-    }
-    if (modal) {
-      modal.addEventListener('click', function (e) {
-        if (e.target === modal) {
-          hideThankYou();
-        }
+      closeBtn.addEventListener('click', function(e) {
+        e.preventDefault();
+        hideThankYou();
+        // Small delay to allow modal to close before scrolling
+        setTimeout(function() {
+          const formSection = document.getElementById('lead-form-hero');
+          if (formSection) {
+            formSection.scrollIntoView({ behavior: 'smooth', block: 'start' });
+          }
+        }, 300);
       });
     }
 

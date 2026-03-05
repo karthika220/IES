@@ -942,7 +942,7 @@ section { padding: 80px 0; }
   left: 0;
   width: 100%;
   height: 100%;
-  background: rgba(0, 0, 0, 0.6);
+  background: var(--white);
   z-index: 10000;
   align-items: center;
   justify-content: center;
@@ -955,64 +955,45 @@ section { padding: 80px 0; }
 }
 .thankyou-modal-content {
   background: var(--white);
-  border-radius: var(--radius);
-  padding: 48px 40px;
-  max-width: 500px;
-  width: 90%;
+  width: 100%;
+  max-width: 1200px;
+  padding: 80px 40px;
   text-align: center;
   position: relative;
-  box-shadow: 0 8px 32px rgba(0, 0, 0, 0.2);
-  transform: scale(0.9);
-  transition: transform 0.3s ease;
 }
-.thankyou-modal.show .thankyou-modal-content {
-  transform: scale(1);
+.thankyou-hero-content {
+  max-width: 800px;
+  margin: 0 auto;
 }
-.thankyou-close {
-  position: absolute;
-  top: 16px;
-  right: 16px;
-  background: none;
-  border: none;
-  font-size: 2rem;
-  color: var(--text-muted);
-  cursor: pointer;
-  line-height: 1;
-  padding: 0;
-  width: 32px;
-  height: 32px;
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  transition: color 0.2s;
-}
-.thankyou-close:hover {
-  color: var(--red);
-}
-.thankyou-icon {
-  margin: 0 auto 24px;
-  width: 80px;
-  height: 80px;
-  display: flex;
-  align-items: center;
-  justify-content: center;
-}
-.thankyou-title {
+.thankyou-headline {
   font-family: var(--font-head);
-  font-size: 2rem;
-  font-weight: 700;
+  font-size: 3.2rem;
+  font-weight: 800;
+  line-height: 1.1;
   color: var(--black);
-  margin-bottom: 16px;
+  margin-bottom: 18px;
+  letter-spacing: -0.01em;
 }
-.thankyou-message {
+.thankyou-tagline {
+  color: #EF3923;
+  font-weight: 700;
+  font-size: 1rem;
+  margin-bottom: 14px;
+}
+.thankyou-sub {
+  color: var(--text-muted);
   font-size: 1.05rem;
   font-weight: 400;
-  color: var(--text-muted);
-  line-height: 1.6;
+  max-width: 480px;
   margin-bottom: 32px;
+  margin-left: auto;
+  margin-right: auto;
+  line-height: 1.6;
 }
 .thankyou-btn {
-  min-width: 200px;
+  min-width: 240px;
+  font-size: 1rem;
+  padding: 16px 32px;
 }
 
 /* ============================================================
@@ -1091,9 +1072,10 @@ section { padding: 80px 0; }
   .nav-cta                { font-size: 0.8rem; padding: 10px 16px; }
   .btn-whatsapp           { width: 40px; height: 40px; }
   .hero-cta               { font-size: 0.95rem; padding: 14px 28px; }
-  .thankyou-modal-content { padding: 36px 24px; }
-  .thankyou-title         { font-size: 1.6rem; }
-  .thankyou-message       { font-size: 0.9rem; }
+  .thankyou-modal-content { padding: 60px 24px; }
+  .thankyou-headline      { font-size: 2.8rem; }
+  .thankyou-tagline       { font-size: 0.95rem; }
+  .thankyou-sub           { font-size: 0.95rem; }
   .map-container          { margin: 0 24px 40px; max-width: calc(100% - 48px); }
   .topper-photo           { height: 300px; }
   .topper-nav             { width: 40px; height: 40px; font-size: 1.4rem; }
@@ -1164,10 +1146,11 @@ section { padding: 80px 0; }
   .lead-form              { gap: 12px; }
   .form-input             { padding: 12px 14px; font-size: 0.9rem; }
   .form-submit            { font-size: 0.9rem; padding: 14px; }
-  .thankyou-modal-content { padding: 28px 20px; width: 95%; }
-  .thankyou-title         { font-size: 1.4rem; }
-  .thankyou-message       { font-size: 0.85rem; }
-  .thankyou-btn           { min-width: 100%; font-size: 0.9rem; }
+  .thankyou-modal-content { padding: 40px 20px; }
+  .thankyou-headline      { font-size: 1.8rem; line-height: 1.2; }
+  .thankyou-tagline       { font-size: 0.9rem; margin-bottom: 12px; }
+  .thankyou-sub           { font-size: 0.9rem; margin-bottom: 24px; }
+  .thankyou-btn           { min-width: 100%; font-size: 0.95rem; padding: 14px 28px; }
   .map-container          { margin: 0 16px 32px; max-width: calc(100% - 32px); }
   .map-container iframe   { height: 300px; }
   .footer                 { padding: 20px 16px; }
@@ -1190,8 +1173,10 @@ section { padding: 80px 0; }
 @media (max-width: 360px) {
   .hero-headline          { font-size: 1.6rem; }
   .section-title          { font-size: 1.3rem; }
-  .thankyou-modal-content { padding: 24px 16px; }
-  .thankyou-title         { font-size: 1.3rem; }
+  .thankyou-modal-content { padding: 40px 16px; }
+  .thankyou-headline      { font-size: 1.6rem; }
+  .thankyou-tagline       { font-size: 0.85rem; }
+  .thankyou-sub           { font-size: 0.85rem; }
   .container              { padding: 0 12px; }
   .nav-inner              { padding: 0 12px; }
   .map-container          { margin: 0 12px 24px; max-width: calc(100% - 24px); }
